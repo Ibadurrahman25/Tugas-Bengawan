@@ -1,20 +1,11 @@
-# Parameter misi loiter 200 m, wahana trainer, simulasi.
-# Hanya nilai yang disetel untuk misi ini, bukan dump penuh flight controller.
-# Satuan mengikuti dokumentasi ArduPlane: meter, derajat, m/s.
-
 AIRSPEED_CRUISE,10.5
 WP_LOITER_RAD,80
 ROLL_LIMIT_DEG,30
 WP_RADIUS,30
-
-# Pagar: aktif, lingkaran di home plus batas ketinggian.
-# FENCE_TYPE 3 = bit 0 (alt max) + bit 1 (lingkaran).
 FENCE_ENABLE,1
 FENCE_TYPE,3
 FENCE_ACTION,1
 FENCE_RADIUS,350
 FENCE_ALT_MAX,50
-
-# RTL tidak boleh menanjak melewati plafon pagar.
 RTL_ALTITUDE,40
 RTL_RADIUS,80

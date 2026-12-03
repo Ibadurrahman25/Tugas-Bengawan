@@ -28,10 +28,28 @@ Timer loiter 480 detik. Penghitung baru berjalan setelah pesawat sampai di lingk
 
 Koordinat di berkas mengikuti home bawaan SITL Mission Planner. Kalau simulasi dimulai di lokasi lain, home harus digeser. Lihat bagian di bawah.
 
+## Parameter satu per satu
+
+Berkas `trainer-loiter.param` berisi 11 baris, formatnya `NAMA,NILAI`. Tanpa baris komentar, karena pembaca parameter Mission Planner hanya menerima pasangan nama dan nilai.
+
+| Parameter | Nilai | Satuan | Kenapa |
+|-----------|-------|--------|--------|
+| `AIRSPEED_CRUISE` | 10.5 | m/s | Kecepatan jelajah. Sedikit di bawah default 12, supaya tikungan lebih rapat tanpa mendekati stall. |
+| `WP_LOITER_RAD` | 80 | m | Jari-jari lingkaran loiter. Ini satu-satunya yang menentukan besar lingkaran di mode AUTO. |
+| `ROLL_LIMIT_DEG` | 30 | derajat | Batas kemiringan. Di 10,5 m/s menghasilkan jari-jari belok sekitar 20 m, empat kali lebih kecil dari radius loiter. |
+| `WP_RADIUS` | 30 | m | Jarak dianggap "sudah sampai" sebuah waypoint. Lebih longgar dari default supaya pesawat tidak memotong terlalu awal. |
+| `FENCE_ENABLE` | 1 | 0/1 | Pagar aktif. |
+| `FENCE_TYPE` | 3 | bitmask | Bit 0 batas ketinggian maksimum, bit 1 pagar lingkaran. Default Plane hanya polygon, jadi lingkaran harus dinyalakan lewat sini. |
+| `FENCE_ACTION` | 1 | 0/1/6/7 | 1 = RTL saat pelanggaran. Default 0 hanya melaporkan, pesawat tetap terbang keluar. |
+| `FENCE_RADIUS` | 350 | m | Dari home sampai tepi pagar. Tepi luar loiter di 280 m, sisa 70 m untuk dorongan angin. |
+| `FENCE_ALT_MAX` | 50 | m | Plafon. Misi terbang di 40, sisa 10 m cadangan. |
+| `RTL_ALTITUDE` | 40 | m | Tinggi pulang. Disamakan dengan alt misi supaya RTL tidak menanjak melewati plafon. |
+| `RTL_RADIUS` | 80 | m | Radius loiter saat menunggu di mode RTL. Kalau dibiarkan 0, nilainya ikut `WP_LOITER_RAD`. |
+
 ## Menjalankan
 
 1. Buka Mission Planner, tab Simulation, pilih model Plane. Tunggu sampai terhubung ke SITL.
-2. Tab CONFIG, Full Parameter List. Load `missions/trainer-loiter.param`, lalu Write Params. Pesawat harus dalam keadaan disarm.
+2. Tab CONFIG, Full Parameter List. Load `missions/trainer-loiter.param`, lalu Write Params. Pesawat harus dalam keadaan disarm. Yang ditulis hanya 11 parameter ini, parameter lain tidak berubah.
 3. Tab PLAN. Load WP File, pilih `missions/loiter-200.waypoints`.
 4. Write WPs, lalu Read WPs. Yang terbaca balik harus 3 perintah: TAKEOFF, LOITER_TIME 480 detik di 40 m, LAND di home. Kalau berbeda, yang tersimpan di flight controller yang berlaku.
 5. Cek pagar. Di Full Parameter List, `FENCE_ENABLE` 1, `FENCE_RADIUS` 350, `FENCE_ALT_MAX` 50. Pagar yang hanya digambar di peta belum aktif.
