@@ -1,0 +1,6 @@
+*.log
+*.bin
+*.tlog
+params/dump/
+.DS_Store
+Thumbs.db
