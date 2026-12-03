@@ -1,6 +1,8 @@
-*.log
-*.bin
-*.tlog
-params/dump/
 .DS_Store
 Thumbs.db
+*.tlog
+*.bin
+*.log
+*.BIN
+logs/
+params/dump/
