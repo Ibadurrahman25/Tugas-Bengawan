@@ -2,7 +2,7 @@
 
 ## Konteks
 
-Kita menguji cara merancang misi otomatis untuk wahana sayap tetap. Yang dikerjakan bukan menerbangkan drone sungguhan, tapi menyusun daftar perintah dan setelan yang membuat satu misi selesai secepat mungkin tanpa melanggar batas aman.
+Kita menguji cara merancang misi otomatis untuk wahana fixed-wing. Yang dikerjakan bukan menerbangkan drone sungguhan, tapi menyusun daftar perintah dan setelan yang membuat satu misi selesai secepat mungkin tanpa melanggar batas aman.
 
 Semua pengujian pakai **simulator** (Mission Planner dengan SITL, model Plane). Tidak perlu hardware.
 
